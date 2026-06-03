@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>リアルタイム・グルメクエスト</title>
+    <style>
+        /* 全体のリセットと共通デザイン */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* サイバー風の背景装飾 */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-image: 
+                linear-gradient(rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            top: -50%;
+            left: -50%;
+            z-index: 1;
+            transform: rotate(15deg);
+        }
+
+        /* メインコンテナ */
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(30, 41, 59, 0.85);
+            border: 2px solid #6366f1;
+            border-radius: 20px;
+            padding: 40px 24px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 20px rgba(99, 102, 241, 0.3);
+            z-index: 2;
+        }
+
+        /* ラベル */
+        .badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #4f46e5, #06b6d4);
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: bold;
+            letter-spacing: 0.1em;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 1.4rem;
+            font-weight: bold;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .target-shop {
+            color: #facc15; /* 目立つ黄色 */
+            font-size: 1.6rem;
+            display: block;
+            margin-top: 5px;
+        }
+
+        p {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+        /* 案内開始ボタン */
+        .cta-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            background: linear-gradient(90deg, #06b6d4 0%, #3b82f6 50%, #6366f1 100%);
+            background-size: 200% auto;
+            color: #ffffff;
+            padding: 18px 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(6, 182, 212, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-position: right center;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(6, 182, 212, 0.6);
+        }
+
+        .cta-button:active {
+            transform: translateY(1px);
+        }
+
+        .icon {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="badge">QUEST START</div>
+        <h1>目的地が設定されました<br><span class="target-shop">スパイシーカリーハウス半月</span></h1>
+        <p>ARナビゲーションを起動して、<br>路地裏の名店へ向かいましょう。(今回はARキャラクターの案内まで制作できなかったためGooglemapです。ご容赦ください)</p>
+        
+        <a href="https://bit.ly/4u8PAPP" class="cta-button">
+            案内を開始する
+            <svg class="icon" viewBox="0 0 24 24">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+        </a>
+    </div>
+
+</body>
+</html>
